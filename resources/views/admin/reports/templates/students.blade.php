@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Danh sách học viên</title>
+    <style>
+        body { font-family: 'DejaVu Sans', sans-serif; font-size: 13px; }
+        .header-table { width: 100%; margin-bottom: 20px; }
+        .header-left, .header-right { text-align: center; font-weight: bold; }
+        .title { text-align: center; font-weight: bold; font-size: 18px; margin: 30px 0; text-transform: uppercase; }
+        .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .data-table th, .data-table td { border: 1px solid #000; padding: 8px; }
+        .data-table th { background-color: #f0f0f0; text-align: center; font-weight: bold; }
+        .footer-date { text-align: right; font-style: italic; margin-top: 20px; margin-right: 20px; }
+        .sign-box { width: 40%; float: right; text-align: center; font-weight: bold; margin-top: 10px; }
+        .text-center { text-align: center; }
+    </style>
+</head>
+<body>
+    <table class="header-table">
+        <tr>
+            <td class="header-left">TRƯỜNG ĐẠI HỌC BẠC LIÊU<br>TRUNG TÂM NGOẠI NGỮ<br>-----------</td>
+            <td class="header-right">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>Độc lập - Tự do - Hạnh phúc<br>-------------------</td>
+        </tr>
+    </table>
+
+    <div class="title">{{ $meta['title'] }}</div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th width="5%">STT</th>
+                <th>Họ và tên</th>
+                <th>Email</th>
+                <th>Số điện thoại</th>
+                <th>Ngày tham gia</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($data as $index => $row)
+            <tr>
+                <td class="text-center">{{ $index + 1 }}</td>
+                <td>{{ $row->full_name ?? $row->username }}</td>
+                <td>{{ $row->email }}</td>
+                <td class="text-center">{{ $row->phone ?? '-' }}</td>
+                <td class="text-center">{{ $row->created_at->format('d/m/Y') }}</td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+    <div class="footer-date">{{ $meta['date'] }}</div>
+    <div class="sign-box">NGƯỜI LẬP BẢNG
+        <br><br><br><br>
+        {{ $meta['user'] }}
+    </div>
+
+    @if(isset($print_mode) && $print_mode)
+        <script>
+            window.onload = function() {
+                document.title = "BaoCao_HocVien";
+                window.print();
+            }
+        </script>
+        <style>@media print { @page { margin: 1cm; size: A4; } }</style>
+    @endif
+</body>
+</html>
